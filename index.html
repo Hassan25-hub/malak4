@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إلى ملاك 🌹</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e1e2f, #3a2a53, #6b3f8c);
+    font-family: "Amiri", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .poetry-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    padding: 50px;
+    border-radius: 25px;
+    width: 520px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    z-index: 2;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #ffb3d9;
+    letter-spacing: 1.2px;
+    text-shadow: 0 0 8px rgba(255, 179, 217, 0.6);
+  }
+
+  .poem {
+    font-size: 22px;
+    line-height: 2.3;
+    white-space: pre-line;
+    min-height: 280px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 35px;
+    background: #ff69a1;
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255,105,161,0.4);
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    opacity: 0.95;
+    box-shadow: 0 12px 25px rgba(255,105,161,0.6);
+  }
+
+  footer {
+    margin-top: 22px;
+    font-size: 15px;
+    opacity: 0.75;
+    font-style: italic;
+  }
+
+  .heart {
+    position: absolute;
+    color: rgba(255,182,193,0.3);
+    font-size: 18px;
+    animation: float 12s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0.6); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 🎵 موسيقى هادئة -->
+  <audio autoplay loop>
+    <source src="Amr_Diab_Makanak_Official_Lyric_Video_كلمات_عمرو_دياب_مكانكMP3_128K.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="poetry-card">
+    <h1>إلى ملاكي 🌹</h1>
+
+    <div id="poem" class="poem"></div>
+
+    <button onclick="changePoem()">نص آخر</button>
+
+  </div>
+
+  <script>
+    const poems = [
+
+`"أحبكِ
+لأنكِ تشبهين النجاة
+حين يطول الغرق"
+— دنيا ميخائيل`,
+
+`"في عينيكِ
+شيءٌ يجعل العالم
+أقلّ قسوة"
+— سنان أنطون`,
+
+`"العيون التي نحبّها
+لا تنظر…
+بل تسكن"
+— فاضل العزاوي`,
+
+`"أنتِ هدوء القلب
+حين يضجّ كل شيء"
+— عبد الرزاق عبد الواحد`,
+
+`"كلما نظرتُ إليكِ
+أدركتُ أن الجَمال
+ليس فكرة… بل حضور"
+— كاظم الحجاج`,
+
+`"عيونكِ
+لا تشرح الحب
+هي الحب"
+— علي وجيه`,
+
+`"أحبكِ ببساطة
+لأنكِ لا تشبهين
+أحدًا"
+— شاعر عراقي معاصر`,
+
+`"اسمكِ
+يمرّ في القلب
+كأنه صلاة"
+— نص عراقي حديث`
+    ];
+
+    let lastIndex = -1;
+
+    function changePoem() {
+      let random;
+      do {
+        random = Math.floor(Math.random() * poems.length);
+      } while (random === lastIndex);
+
+      lastIndex = random;
+      const poemEl = document.getElementById("poem");
+      poemEl.style.opacity = 0;
+
+      setTimeout(() => {
+        poemEl.innerText = poems[random];
+        poemEl.style.opacity = 1;
+      }, 400);
+
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 4; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (9 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 12000);
+      }
+    }
+
+    changePoem();
+  </script>
+
+</body>
+</html>
